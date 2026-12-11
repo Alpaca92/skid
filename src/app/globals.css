@@ -1,0 +1,84 @@
+/* Tailwind v4 · shadcn/ui
+   preflight(기본 리셋)는 넣지 않음: 원본 화면 스타일(src/styles/skid.css)이 브라우저 기본값을 전제로 만들어져 있어서
+   리셋을 켜면 제목·목록·버튼 모양이 달라짐. 클래스를 Tailwind 로 다 옮긴 뒤 preflight 를 켜세요 (MIGRATION.md) */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+/* 원본 화면 스타일 (레이어 밖 → Tailwind 유틸리티보다 우선) */
+@import '../styles/skid.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Segoe UI', Roboto, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  /* shadcn 의 --muted 는 원본 CSS 의 --muted(회색 글자색)와 이름이 겹쳐서 변수 없이 바로 연결 */
+  --color-muted-foreground: var(--muted);
+  --color-muted: var(--soft);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* SKID 앱 색 (원본 CSS 변수) → bg-skid-p, text-skid-muted 처럼 바로 씀 */
+  --color-skid-bg: var(--bg);
+  --color-skid-surf: var(--surf);
+  --color-skid-soft: var(--soft);
+  --color-skid-line: var(--line);
+  --color-skid-ink: var(--ink);
+  --color-skid-muted: var(--muted);
+  --color-skid-p: var(--p);
+  --color-skid-red: var(--red);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* shadcn 토큰을 SKID 색에 연결 (--bg/--ink 등은 skid.css 에서 라이트·다크 값이 정해짐) */
+:root {
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surf);
+  --card-foreground: var(--ink);
+  --popover: var(--surf);
+  --popover-foreground: var(--ink);
+  --primary: var(--p);
+  --primary-foreground: #fff;
+  --secondary: var(--soft);
+  --secondary-foreground: var(--ink);
+  --accent: var(--pS);
+  --accent-foreground: var(--p);
+  --destructive: var(--red);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--p);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  /* preflight 대신: shadcn 컴포넌트 안에서만 테두리 기본값을 맞춤 */
+  [data-slot],
+  [data-slot] *,
+  [data-slot]::before,
+  [data-slot]::after {
+    border-width: 0;
+    border-style: solid;
+    border-color: var(--color-border);
+  }
+}
